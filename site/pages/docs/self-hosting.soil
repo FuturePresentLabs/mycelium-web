@@ -1,98 +1,240 @@
 ; SPDX-License-Identifier: MIT OR Apache-2.0
-; Ported from public/docs/self-hosting.html — keep the shared shell in site/site.soil.
+; New-user onboarding and self-hosting guide. Keep the shared shell in site/site.soil.
+
+(defun state-badge (kind label)
+  (el "span" (list (attr :class (str "state " kind))) (list (txt label))))
+
+(defun command-block (text)
+  (el "div" (list (attr :class "code-block"))
+    (list (el "pre" nil (list (txt text))))))
+
+(defun source-link (href label)
+  (el "a" (list (attr :class "text-link") (attr :href href)) (list (txt label) (txt " →"))))
 
 (defun main ()
   (println
     (page
-      "Self-hosting guide — Mycelium"
-      "Install Mycelium on a laptop or server, connect a model, and run a persistent workspace with TLS, backups, and updates."
+      "Start here — Mycelium"
+      "What the Mycelium installer actually does, what the product intends, and what is still a candidate instead of a supported recipe."
       "https://mycelium.fpl.dev/docs/self-hosting"
       (list
       (el "section" (list (attr :class "page-hero")) (list
         (el "div" (list (attr :class "wrap")) (list
           (el "p" (list (attr :class "eyebrow")) (list
-            (txt "Docs / Self-hosting")
+            (txt "Docs / Start here")
           ))
           (el "h1" nil (list
-            (txt "Get a server running.")
+            (txt "Start with the path that exists.")
           ))
           (el "p" (list (attr :class "lede")) (list
-            (txt "This is the short path. The full documentation lives in the Mycelium repository. For production, read the server notes before exposing the workspace to the internet.")
+            (txt "The installer has two real modes: a signed release download for the default curl path, and a source build from a checkout. This guide lists only commands that exist today, then separates shipped behavior from the product ideas that are still candidates.")
+          ))
+          (el "div" (list (attr :class "state-row")) (list
+            (state-badge "shipped" "Shipped")
+            (state-badge "candidate" "Candidate")
+            (state-badge "design" "Design only")
           ))
         ))
       ))
+
       (el "section" (list (attr :class "section") (attr :style "padding-top:20px")) (list
-        (el "div" (list (attr :class "wrap page-grid")) (list
-          (el "article" (list (attr :class "panel") (attr :id "laptop")) (list
-            (el "p" (list (attr :class "eyebrow")) (list
-              (txt "01 / Laptop")
+        (el "div" (list (attr :class "wrap")) (list
+          (el "div" (list (attr :class "section-head reveal")) (list
+            (el "div" nil (list
+              (el "p" (list (attr :class "eyebrow")) (list (txt "Actual installer behavior")))
+              (el "h2" nil (list (txt "One command, two paths.")))
             ))
-            (el "h2" nil (list
-              (txt "Evaluate locally.")
-            ))
-            (el "p" nil (list
-              (txt "Use this path to kick the tires. It installs the core binaries, enrolls the host, and prompts for optional pieces.")
-            ))
-            (el "div" (list (attr :class "code-block")) (list
-              (el "span" (list (attr :class "c")) (list
-                (txt "# macOS or Linux")
-              ))
-              (el "br" nil nil)
-              (el "span" (list (attr :class "g")) (list
-                (txt "curl")
-              ))
-              (txt " --proto '=https' --tlsv1.2 -fsS \\")
-              (el "br" nil nil)
-              (txt "  https://raw.githubusercontent.com/mycelium-linux/mycelium/master/install.sh | bash")
-            ))
-            (el "p" nil (list
-              (txt "Then run ")
-              (el "code" (list (attr :class "mono")) (list
-                (txt "mycelium doctor")
-              ))
-              (txt " and follow the prompts. You can re-run the installer safely.")
+            (el "p" (list (attr :class "lede")) (list
+              (txt "A piped installer has no checkout to build from. A checkout builds what is in the tree. They do not install the same way, and the docs should not pretend they do.")
             ))
           ))
-          (el "article" (list (attr :class "panel") (attr :id "server")) (list
-            (el "p" (list (attr :class "eyebrow")) (list
-              (txt "02 / Server")
+          (el "div" (list (attr :class "wrap page-grid")) (list
+            (el "article" (list (attr :class "panel dark") (attr :id "laptop")) (list
+              (el "p" (list (attr :class "eyebrow light")) (list (txt "Default / release")))
+              (el "h2" nil (list (txt "Download a signed release.")))
+              (el "p" nil (list
+                (txt "This is what the curl path does. It downloads the latest published release, checks the release metadata and archive hashes, installs the core binaries, then asks for optional components and enrollment. It does not compile the core from source.")
+              ))
+              (command-block "curl --proto '=https' --tlsv1.2 -fsS https://raw.githubusercontent.com/mycelium-linux/mycelium/master/install.sh | bash")
+              (el "p" (list (attr :class "note")) (list
+                (txt "Current signed release: v0.1.4, macOS Apple Silicon only. The latest release has no Linux archive yet, so a Linux host stops at the release lookup instead of falling back to a source build.")
+              ))
+              (el "p" (list (attr :class "state-row")) (list
+                (state-badge "candidate" "Linux release pending")
+              ))
             ))
-            (el "h2" nil (list
-              (txt "Make it persistent.")
+            (el "article" (list (attr :class "panel")) (list
+              (el "p" (list (attr :class "eyebrow")) (list (txt "Checkout / source")))
+              (el "h2" nil (list (txt "Build the tree you have.")))
+              (el "p" nil (list
+                (txt "A checkout keeps the source build. Rust is required. Automatic updates are off by default because a local build has no signed channel to update from. VFS, Soil, and build offload are offered because the checkout can build them.")
+              ))
+              (command-block "# Read the plan first. This writes nothing.\n./install.sh --dry-run --yes --source .\n\n# Build and install after reviewing the plan.\n./install.sh --yes --source .")
+              (el "p" (list (attr :class "note")) (list
+                (txt "Without --yes, the installer prompts for components. With --yes, it takes the recommended defaults for that path. Neither form silently assumes defaults when there is no terminal.")
+              ))
             ))
-            (el "p" nil (list
-              (txt "Use a Linux host with systemd. Put a reverse proxy in front of the Mycelium frontdoor, terminate TLS, and back up the workspace volume and database.")
-            ))
-            (el "ul" (list (attr :class "checklist")) (list
-              (el "li" nil (list
-                (txt "Ubuntu 24.04 or a current systemd distribution")
-              ))
-              (el "li" nil (list
-                (txt "4 vCPU, 8 GB RAM, 100 GB SSD")
-              ))
-              (el "li" nil (list
-                (txt "DNS record pointing at the host")
-              ))
-              (el "li" nil (list
-                (txt "Caddy, Traefik, or nginx for TLS")
-              ))
-              (el "li" nil (list
-                (txt "Object storage for larger file workspaces")
-              ))
+          ))
+          (el "div" (list (attr :class "wrap")) (list
+            (el "p" (list (attr :class "note") (attr :style "margin-top:18px")) (list
+              (txt "A join code is the exception: a piped installer with --code uses the recommended defaults, so a one-line join needs no other flags. The installer still needs root for the DNS service; --no-vpn removes the tunnel root service, not the DNS requirement.")
             ))
           ))
         ))
       ))
+
       (el "section" (list (attr :class "section")) (list
         (el "div" (list (attr :class "wrap")) (list
           (el "div" (list (attr :class "section-head reveal")) (list
             (el "div" nil (list
-              (el "p" (list (attr :class "eyebrow")) (list
-                (txt "Server checklist")
+              (el "p" (list (attr :class "eyebrow")) (list (txt "First run")))
+              (el "h2" nil (list (txt "Check the node before you trust it.")))
+            ))
+            (el "p" (list (attr :class "lede")) (list
+              (txt "The installer ends by running doctor. Run it again after any change, and use its exit status as a gate instead of reading only the happy lines.")
+            ))
+          ))
+          (el "div" (list (attr :class "three reveal")) (list
+            (el "article" (list (attr :class "feature")) (list
+              (el "span" (list (attr :class "num")) (list (txt "01")))
+              (el "h3" nil (list (txt "Doctor")))
+              (el "p" nil (list
+                (txt "Checks the daemon, .myc resolution, frontdoor services and listeners, certificate trust, HTTPS health, the installed release, and macOS signature/notarization status. It exits non-zero on failure.")
               ))
-              (el "h2" nil (list
-                (txt "Before you invite the team.")
+              (command-block "mycelium doctor")
+            ))
+            (el "article" (list (attr :class "feature")) (list
+              (el "span" (list (attr :class "num")) (list (txt "02")))
+              (el "h3" nil (list (txt "Enroll or repair")))
+              (el "p" nil (list
+                (txt "The installer enrolls or repairs the node. To repeat enrollment explicitly, point setup at the same gateway. This is a write path, so run it deliberately.")
               ))
+              (command-block "mycelium setup --gateway https://sso.fpl.dev")
+            ))
+            (el "article" (list (attr :class "feature")) (list
+              (el "span" (list (attr :class "num")) (list (txt "03")))
+              (el "h3" nil (list (txt "Read the fleet")))
+              (el "p" nil (list
+                (txt "Fleet status is a read-only projection over peer facts. Start there before any mutation or placement decision.")
+              ))
+              (command-block "mycelium fleet status")
+            ))
+          ))
+          (el "div" (list (attr :class "panel") (attr :style "margin-top:18px")) (list
+            (el "p" (list (attr :class "eyebrow")) (list (txt "Join an existing fleet")))
+            (el "h2" nil (list (txt "Mint on the authority. Redeem on the new node.")))
+            (el "p" nil (list
+              (txt "A join code carries a bounded claim lifetime and credential lifetime. The joining machine cannot extend either. Keep the code out of process arguments in unattended provisioning.")
+            ))
+            (command-block "# On the authority: SSH access for a principal.\nmycelium pair --name buddy --unix-user operator --ttl 15m --credential-ttl 8h\n\n# On the joining machine: one line, no prompts.\ncurl --proto '=https' --tlsv1.2 -fsS https://raw.githubusercontent.com/mycelium-linux/mycelium/master/install.sh | bash -s -- --code \"MYC1-...\"\n\n# Or keep the code in an owner-only file.\nmycelium setup --claim-file /run/fungos/claim")
+            (el "p" (list (attr :class "note")) (list
+              (txt "Peer membership is separate from SSH access. A peer claim creates its key on the joining machine and installs the returned mTLS identity; it does not by itself grant SSH.")
+            ))
+          ))
+        ))
+      ))
+
+      (el "section" (list (attr :class "section")) (list
+        (el "div" (list (attr :class "wrap")) (list
+          (el "div" (list (attr :class "section-head reveal")) (list
+            (el "div" nil (list
+              (el "p" (list (attr :class "eyebrow")) (list (txt "Product tenets")))
+              (el "h2" nil (list (txt "What the product intends, and what it has shipped.")))
+            ))
+            (el "p" (list (attr :class "lede")) (list
+              (txt "These are the load-bearing defaults behind the onboarding. They are not all implemented, and the page says so instead of turning a design note into a command.")
+            ))
+          ))
+          (el "div" (list (attr :class "wrap page-grid")) (list
+            (el "article" (list (attr :class "panel")) (list
+              (el "p" (list (attr :class "eyebrow")) (list (txt "Owner default")))
+              (el "h2" nil (list (txt "Opt out, not opt in.")))
+              (el "p" nil (list
+                (txt "The intended default is a fresh owner fleet that already exposes compute, hardware inventory, the managed VFS namespace, Spore execution, Unibus services, and Iroh connectivity without a menu. Cross-principal or cross-fleet use needs an explicit scoped grant. Quotas and consent state must stay visible.")
+              ))
+              (el "p" (list (attr :class "state-row")) (list
+                (state-badge "candidate" "Candidate")
+              ))
+              (el "p" nil (list
+                (txt "Current gap: the published installer still asks for components (or accepts --yes), and the owner-default capability model is still an implementation item. Do not describe today's prompt as the product model.")
+              ))
+              (el "p" nil (list
+                (source-link "https://github.com/mycelium-linux/mycelium/blob/master/docs/scope-audit.md" "Scope and ownership")
+              ))
+            ))
+            (el "article" (list (attr :class "panel dark")) (list
+              (el "p" (list (attr :class "eyebrow light")) (list (txt "Trusted-device consent")))
+              (el "h2" nil (list (txt "Approval is not a prompt on the target host.")))
+              (el "p" nil (list
+                (txt "The design routes a sensitive request to any eligible trusted device of the authorizing principal. The target host does not need to be interactive, and credentials never move to it. The request binds requester, device, agent, audience, resource, action, scope, nonce, expiry, and reason. No agent may approve its own request.")
+              ))
+              (el "p" (list (attr :class "state-row")) (list
+                (state-badge "design" "Design only")
+              ))
+              (el "p" nil (list
+                (txt "Current gap: there is no public mycelium consent command in the current CLI. Do not write an approval flow that assumes one. Denial, timeout, offline, no-approver, and alternate-device recovery each need a reason and a remediation path.")
+              ))
+              (el "p" nil (list
+                (source-link "https://github.com/mycelium-linux/mycelium/blob/master/docs/authority-model.md" "Authority and owner consent")
+              ))
+            ))
+          ))
+          (el "div" (list (attr :class "wrap")) (list
+            (el "article" (list (attr :class "panel") (attr :style "margin-top:18px")) (list
+              (el "p" (list (attr :class "eyebrow")) (list (txt "Agent remediation")))
+              (el "h2" nil (list (txt "Agents diagnose. The owner authorizes the change.")))
+              (el "p" nil (list
+                (txt "A finding is not permission. Generate a content-addressed plan, review it, apply it with --write, then verify with a separate read. Mycelium does not claim rollback; compensation is another explicit, reviewable plan. Broad host remediation stays outside Mycelium's scope.")
+              ))
+              (el "p" (list (attr :class "state-row")) (list
+                (state-badge "shipped" "Shipped commands")
+              ))
+              (command-block "mycelium security scan \\\n  --stig-content /path/to/scap-content.xml \\\n  --stig-profile xccdf_org.ssgproject.content_profile_stig \\\n  --remediation-plan\n\nmycelium security remediation list\nmycelium security remediation apply <plan-sha256> --write\nmycelium security remediation verify <plan-sha256>")
+              (el "p" (list (attr :class "note")) (list
+                (txt "The plan digest is the review boundary. Never pipe generated shell text directly into a shell, and never treat a successful apply as a verified fix without the separate verify step.")
+              ))
+            ))
+          ))
+        ))
+      ))
+
+      (el "section" (list (attr :class "section")) (list
+        (el "div" (list (attr :class "wrap")) (list
+          (el "div" (list (attr :class "enterprise reveal")) (list
+            (el "div" nil (list
+              (el "p" (list (attr :class "eyebrow")) (list (txt "Clean-fleet quickstart")))
+              (el "h2" nil (list (txt "Candidate until the clean-fleet test passes.")))
+              (el "p" (list (attr :class "lede")) (list
+                (txt "This is the target flow for a fresh owner fleet: create, invite, join from a clean OS, verify, revoke, destroy, and recover. It is not a supported recipe yet. The signed Linux release is missing, and the clean-fleet test is still open.")
+              ))
+              (el "p" (list (attr :class "state-row")) (list
+                (state-badge "candidate" "Candidate — do not publish as supported")
+              ))
+              (command-block "# Authority: mint a bounded peer invitation.\nmycelium pair --kind peer --name sandbox-7 --site lab \\\n  --ttl 10m --credential-ttl 2h\n\n# Clean node: join with the claim, then gate on doctor.\ncurl --proto '=https' --tlsv1.2 -fsS https://raw.githubusercontent.com/mycelium-linux/mycelium/master/install.sh | bash -s -- --code \"MYC1-...\"\nmycelium doctor\nmycelium fleet status")
+              (el "ul" (list (attr :class "checklist")) (list
+                (el "li" nil (list (txt "Clean macOS Apple Silicon install from the signed release.")))
+                (el "li" nil (list (txt "Clean Linux install after a signed Linux archive exists; the current release has none.")))
+                (el "li" nil (list (txt "Join without a source tree, preinstalled credentials, or FPL-internal trust.")))
+                (el "li" nil (list (txt "Revoke the invitation and prove the identity is gone.")))
+                (el "li" nil (list (txt "Destroy the fleet and prove no secret or credential survives.")))
+                (el "li" nil (list (txt "Recover with the documented authority path, not a new store.")))
+              ))
+            ))
+            (el "ul" (list (attr :class "enterprise-list")) (list
+              (el "li" nil (list (txt "Not a production deployment")))
+              (el "li" nil (list (txt "Not a promise that Linux is supported today")))
+              (el "li" nil (list (txt "Not evidence for multi-node scheduling or HA")))
+            ))
+          ))
+        ))
+      ))
+
+      (el "section" (list (attr :class "section") (attr :id "server")) (list
+        (el "div" (list (attr :class "wrap")) (list
+          (el "div" (list (attr :class "section-head reveal")) (list
+            (el "div" nil (list
+              (el "p" (list (attr :class "eyebrow")) (list (txt "Server checklist")))
+              (el "h2" nil (list (txt "Before you invite the team.")))
             ))
             (el "p" (list (attr :class "lede")) (list
               (txt "A workspace that holds the business should be boring to operate: TLS, backups, updates, and a way back in.")
@@ -100,71 +242,48 @@
           ))
           (el "div" (list (attr :class "three reveal")) (list
             (el "article" (list (attr :class "feature")) (list
-              (el "span" (list (attr :class "num")) (list
-                (txt "01")
-              ))
-              (el "h3" nil (list
-                (txt "TLS and DNS")
-              ))
+              (el "span" (list (attr :class "num")) (list (txt "01")))
+              (el "h3" nil (list (txt "TLS and DNS")))
               (el "p" nil (list
                 (txt "Point a hostname at the server, terminate TLS at the proxy, and redirect HTTP to HTTPS. Do not expose the daemon socket to the network.")
               ))
             ))
             (el "article" (list (attr :class "feature")) (list
-              (el "span" (list (attr :class "num")) (list
-                (txt "02")
-              ))
-              (el "h3" nil (list
-                (txt "Backups")
-              ))
+              (el "span" (list (attr :class "num")) (list (txt "02")))
+              (el "h3" nil (list (txt "Backups")))
               (el "p" nil (list
                 (txt "Back up the workspace database, object storage, and configuration. Test a restore before you need one.")
               ))
             ))
             (el "article" (list (attr :class "feature")) (list
-              (el "span" (list (attr :class "num")) (list
-                (txt "03")
-              ))
-              (el "h3" nil (list
-                (txt "Updates")
-              ))
+              (el "span" (list (attr :class "num")) (list (txt "03")))
+              (el "h3" nil (list (txt "Updates")))
               (el "p" nil (list
-                (txt "Use the signed release channel and read the changelog. Re-run the installer or follow the package update path.")
+                (txt "Release installs enable automatic updates on the signed channel. Source and --bin-dir builds leave them off. Pin a release key if you want the update path to verify a download.")
               ))
             ))
           ))
           (el "p" (list (attr :class "note reveal") (attr :style "margin-top:18px")) (list
-            (txt "Need the complete commands, service units, and security notes? Use the repository docs: ")
-            (el "a" (list (attr :href "https://github.com/mycelium-linux/mycelium/tree/master/docs") (attr :style "color:var(--violet-2)")) (list
-              (txt "mycelium-linux/mycelium/docs")
-            ))
-            (txt ". For managed hosting, see ")
-            (el "a" (list (attr :href "/pricing") (attr :style "color:var(--violet-2)")) (list
-              (txt "Pricing")
-            ))
-            (txt ".")
+            (txt "Need the complete flags, service units, and security notes? Read ")
+            (source-link "https://github.com/mycelium-linux/mycelium/blob/master/docs/install.md" "docs/install.md")
+            (txt ". For a production server, use a Linux host once the signed Linux release exists; today that path is source-only.")
           ))
         ))
       ))
+
       (el "section" (list (attr :class "section")) (list
         (el "div" (list (attr :class "wrap")) (list
           (el "div" (list (attr :class "enterprise reveal")) (list
             (el "div" nil (list
-              (el "p" (list (attr :class "eyebrow")) (list
-                (txt "Stuck?")
-              ))
-              (el "h2" nil (list
-                (txt "We can help.")
-              ))
+              (el "p" (list (attr :class "eyebrow")) (list (txt "Stuck?")))
+              (el "h2" nil (list (txt "We can help.")))
               (el "p" (list (attr :class "lede") (attr :style "margin-bottom:20px")) (list
                 (txt "Self-hosting is free. If you want help with architecture, migration, or a private deployment, talk to us.")
               ))
               (el "div" (list (attr :class "hero-actions")) (list
                 (el "a" (list (attr :class "btn primary") (attr :href "/enterprise")) (list
                   (txt "Enterprise support ")
-                  (el "span" (list (attr :class "arrow") (attr :aria-hidden "true")) (list
-                    (txt "→")
-                  ))
+                  (el "span" (list (attr :class "arrow") (attr :aria-hidden "true")) (list (txt "→")))
                 ))
                 (el "a" (list (attr :class "btn") (attr :href "https://github.com/mycelium-linux/mycelium/issues")) (list
                   (txt "Open an issue")
@@ -172,18 +291,10 @@
               ))
             ))
             (el "ul" (list (attr :class "enterprise-list")) (list
-              (el "li" nil (list
-                (txt "Install and upgrade review")
-              ))
-              (el "li" nil (list
-                (txt "Private cloud architecture")
-              ))
-              (el "li" nil (list
-                (txt "SSO and access model")
-              ))
-              (el "li" nil (list
-                (txt "Backup and recovery plan")
-              ))
+              (el "li" nil (list (txt "Install and upgrade review")))
+              (el "li" nil (list (txt "Private cloud architecture")))
+              (el "li" nil (list (txt "SSO and access model")))
+              (el "li" nil (list (txt "Backup and recovery plan")))
             ))
           ))
         ))

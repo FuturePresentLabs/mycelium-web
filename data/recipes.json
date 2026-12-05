@@ -1,6 +1,6 @@
 {
   "schema": "fpl.mycelium-recipes/v1",
-  "updated": "2026-12-02",
+  "updated": "2026-12-05",
   "canonical": "data/recipes.json",
   "note": "One canonical metadata source for the public recipe gallery. Generated into site/recipes-data.soil; no second hand-edited copy.",
   "maturity": {
@@ -11,19 +11,31 @@
   "recipes": [
     {
       "slug": "personal-cloud-gaming",
-      "title": "Personal cloud gaming on a 3060",
+      "title": "Personal cloud streaming on a 3060",
       "maturity": "verified",
-      "summary": "Stream the Agora One GNOME desktop to a Mac with Sunshine + Moonlight over Tailscale. The host is an RTX 3060 Ubuntu machine; Moonlight is paired on the Mac.",
-      "tags": ["Sunshine", "Moonlight", "Tailscale", "RTX 3060"],
-      "evidence": [
-        "Sunshine v2026.516.143833 installed on Agora One with KMS capture and NVENC.",
-        "Moonlight paired and streamed 1920×1080 60fps with HEVC NVENC and Opus audio.",
-        "UPnP is off, encryption is mandatory, and listeners are bound to the Tailscale address."
+      "summary": "Stream the Agora One GNOME desktop to a Mac with Sunshine + Moonlight over Tailscale. This is the verified video/audio half of personal cloud gaming; a complete gaming recipe is not yet verified.",
+      "tags": [
+        "Sunshine",
+        "Moonlight",
+        "Tailscale",
+        "RTX 3060",
+        "video/audio"
       ],
-      "caveat": "A sleeping display can block capture; wake the display before starting. AV1 is unsupported on this RTX 3060.",
+      "evidence": [
+        "Sunshine v2026.516.143833 is installed on Agora One with KMS capture and NVENC.",
+        "Moonlight paired and decoded a 1920×1080 60fps HEVC NVENC stream with Opus audio.",
+        "The run receipt explicitly leaves human input, reconnect after idle, and sustained performance unverified."
+      ],
+      "caveat": "Partial path, not a complete gaming recipe. Encrypted video/audio delivery and decode are verified; controller input, reconnect, and sustained play are not. A sleeping display can block capture; AV1 is unsupported on this RTX 3060.",
       "links": [
-        {"label": "Agora One streaming runbook", "url": "https://github.com/FuturePresentLabs/dock/blob/9ca580b3b4b1f143c603b7f1fd4e1452fd6f5e25/docs/agora-first-cut.md"},
-        {"label": "Canvas streaming notes", "url": "https://github.com/FuturePresentLabs/dock/blob/9ca580b3b4b1f143c603b7f1fd4e1452fd6f5e25/README.md"}
+        {
+          "label": "Agora One streaming runbook",
+          "url": "https://github.com/FuturePresentLabs/dock/blob/9ca580b3b4b1f143c603b7f1fd4e1452fd6f5e25/docs/agora-first-cut.md"
+        },
+        {
+          "label": "Canvas streaming notes",
+          "url": "https://github.com/FuturePresentLabs/dock/blob/9ca580b3b4b1f143c603b7f1fd4e1452fd6f5e25/README.md"
+        }
       ],
       "command": ""
     },
@@ -32,7 +44,11 @@
       "title": "PS5 Remote Play",
       "maturity": "concept",
       "summary": "A couch-to-fleet streaming recipe for a PlayStation 5. No PS5 Remote Play implementation, client, or receipt was found in the audited repositories.",
-      "tags": ["PS5", "Remote Play", "concept"],
+      "tags": [
+        "PS5",
+        "Remote Play",
+        "concept"
+      ],
       "evidence": [
         "No PS5, Chiaki, or Remote Play implementation or run receipt was found in the audited Mycelium, Soil, Dock, Synesthesia, and Shroud repositories."
       ],
@@ -45,15 +61,22 @@
       "title": "VST3 analysis fan-in",
       "maturity": "experimental",
       "summary": "Synesthesia VST3 and CLAP instances stream analysis frames over WebSocket to a local daemon that keeps a per-song timeline and exposes REST, SSE, and a read-only MCP server.",
-      "tags": ["VST3", "CLAP", "WebSocket", "DSP"],
+      "tags": [
+        "VST3",
+        "CLAP",
+        "WebSocket",
+        "DSP"
+      ],
       "evidence": [
-        "The repository ships a nih-plug VST3/CLAP plugin, an axum daemon, a Svelte dashboard, and a read-only stdio MCP server.",
+        "Private Synesthesia repository receipt at 4cc11f5: nih-plug VST3/CLAP plugin, axum daemon, Svelte dashboard, and read-only stdio MCP server.",
         "The plugin streams to the local daemon; the docs explicitly say a remote VST3 host is not routed."
       ],
       "caveat": "This is analysis fan-in, not distributed audio transport. The remote VST3 host path is not implemented.",
       "links": [
-        {"label": "Synesthesia architecture", "url": "https://github.com/FuturePresentLabs/synesthesia/blob/4cc11f587cbf9e0eb064e07d5079a5d6494b3b9b/README.md"},
-        {"label": "Remote-host boundary", "url": "https://github.com/FuturePresentLabs/synesthesia/blob/4cc11f587cbf9e0eb064e07d5079a5d6494b3b9b/docs/dsp-pipeline-dcp.md"}
+        {
+          "label": "Public surface-import boundary",
+          "url": "https://github.com/ajmwagar/soil/blob/pi/soil-process/docs/surface-import.md"
+        }
       ],
       "command": ""
     },
@@ -62,15 +85,21 @@
       "title": "Distributed VST3 audio graph",
       "maturity": "concept",
       "summary": "Run VST3 audio processing across hosts with bounded latency and shared transport. The audited repositories have local plugin/analysis paths, but no distributed audio graph.",
-      "tags": ["VST3", "audio transport", "concept"],
+      "tags": [
+        "VST3",
+        "audio transport",
+        "concept"
+      ],
       "evidence": [
-        "Synesthesia documents localhost daemon transport and explicitly leaves remote VST3 hosting out of scope.",
+        "Private Synesthesia receipt at 4cc11f5 documents localhost daemon transport and explicitly leaves remote VST3 hosting out of scope.",
         "soil:surface-import describes remote VST3 UI as a future surface-import case, not an implemented audio transport."
       ],
       "caveat": "No invented latency, clocking, or audio-transport claims. This remains a design direction.",
       "links": [
-        {"label": "soil:surface-import draft", "url": "https://github.com/ajmwagar/soil/blob/pi/soil-process/docs/surface-import.md"},
-        {"label": "Synesthesia remote boundary", "url": "https://github.com/FuturePresentLabs/synesthesia/blob/4cc11f587cbf9e0eb064e07d5079a5d6494b3b9b/docs/dsp-pipeline-dcp.md"}
+        {
+          "label": "soil:surface-import draft",
+          "url": "https://github.com/ajmwagar/soil/blob/pi/soil-process/docs/surface-import.md"
+        }
       ],
       "command": ""
     },
@@ -79,7 +108,12 @@
       "title": "Private inference on a DGX Spark",
       "maturity": "experimental",
       "summary": "ai.myc routes model calls to a local Bifrost/UMIE backend, then to a mesh AI lease or the public edge. DGX Spark is documented as a UMIE host.",
-      "tags": ["DGX Spark", "Bifrost", "UMIE", "ai.myc"],
+      "tags": [
+        "DGX Spark",
+        "Bifrost",
+        "UMIE",
+        "ai.myc"
+      ],
       "evidence": [
         "The ai.myc route documents local Bifrost/UMIE, mesh AI leases, and the public edge as ordered candidates.",
         "The Iroh discovery receipt records DGX Spark as a deployed Mycelium node with an aarch64 build.",
@@ -87,26 +121,48 @@
       ],
       "caveat": "No end-to-end private inference receipt on Spark. Spark's empty peer view is a real gap; do not claim fleet-wide inference.",
       "links": [
-        {"label": "ai.myc endpoint design", "url": "https://github.com/mycelium-linux/mycelium/blob/07b89074e320e2f27cb7bcd828f58af7f69d4e80/docs/ai-endpoint.md"},
-        {"label": "DGX Spark Iroh deployment receipt", "url": "https://github.com/mycelium-linux/mycelium/blob/07b89074e320e2f27cb7bcd828f58af7f69d4e80/docs/iroh-discovery.md"}
+        {
+          "label": "ai.myc endpoint design",
+          "url": "https://github.com/mycelium-linux/mycelium/blob/07b89074e320e2f27cb7bcd828f58af7f69d4e80/docs/ai-endpoint.md"
+        },
+        {
+          "label": "DGX Spark Iroh deployment receipt",
+          "url": "https://github.com/mycelium-linux/mycelium/blob/07b89074e320e2f27cb7bcd828f58af7f69d4e80/docs/iroh-discovery.md"
+        }
       ],
       "command": ""
     },
     {
       "slug": "ble-sensor-stream",
-      "title": "BLE sensor stream",
-      "maturity": "verified",
-      "summary": "soil:ble gives a Spore observe, connect, and write verbs through the host. The reference implementation includes a host adapter and a COLMI ring Spore.",
-      "tags": ["BLE", "soil:ble", "COLMI", "Spore"],
-      "evidence": [
-        "The capability table lists soil:ble@1.2.0 with soil:ble.observe, connect, and write.",
-        "The repository ships a BLE host adapter and a COLMI ring Spore.",
-        "The ABI table records BLE as implemented with a local lease; signed lease and Unibus publish remain gaps."
+      "title": "COLMI ring stream over soil:ble",
+      "maturity": "experimental",
+      "summary": "soil:ble exposes bounded scan, connect, read, write, subscribe, and next-event verbs to a native host. A btleplug host and COLMI Ring 2 Spore exist; the full fleet publish path is not wired.",
+      "tags": [
+        "BLE",
+        "soil:ble",
+        "COLMI",
+        "Spore",
+        "native host"
       ],
-      "caveat": "Web Bluetooth is Chromium-only. The signed lease and Unibus publish gaps remain; do not call it production-qualified.",
+      "evidence": [
+        "The ABI map lists soil:ble@1 with eight bounded verbs, Soil-issued handles, typed errors, and a local lease.",
+        "The btleplug host implements CoreBluetooth and BlueZ; the COLMI Ring 2 Spore owns QRing framing and commands.",
+        "The Spore README records identity reads verified on two Ring 2 units (macOS/btleplug, 2026-11-14)."
+      ],
+      "caveat": "Desktop macOS/Linux path only. Android/Fire TV backend, signed fleet lease, DIS ring-id, and Unibus publishing are not done. Web Bluetooth is Chromium-only and is not the tested path. Do not call it production-qualified.",
       "links": [
-        {"label": "soil:ble WIT", "url": "https://github.com/ajmwagar/soil/blob/pi/soil-process/wit/soil-ble.wit"},
-        {"label": "Capability status", "url": "https://github.com/ajmwagar/soil/blob/38a7c3d1b90c0b7f5f0c5864312a57098caf00c7/docs/abi-map.md"}
+        {
+          "label": "soil:ble WIT",
+          "url": "https://github.com/ajmwagar/soil/blob/pi/soil-process/wit/soil-ble.wit"
+        },
+        {
+          "label": "Capability status",
+          "url": "https://github.com/ajmwagar/soil/blob/38a7c3d1b90c0b7f5f0c5864312a57098caf00c7/docs/abi-map.md"
+        },
+        {
+          "label": "COLMI ring Spore",
+          "url": "https://github.com/mycelium-linux/spores/blob/main/spores/colmi-ring/README.md"
+        }
       ],
       "command": ""
     },
@@ -115,14 +171,22 @@
       "title": "ADC/DAC analog sensors",
       "maturity": "concept",
       "summary": "Wire analog sensors and actuators into a Spore through a typed capability. No supported ADC/DAC ABI or host adapter was found in the audited capability tables.",
-      "tags": ["ADC", "DAC", "analog", "concept"],
+      "tags": [
+        "ADC",
+        "DAC",
+        "analog",
+        "concept"
+      ],
       "evidence": [
         "The Soil capability tables cover BLE, time, storage, canvas, media, and records; no ADC/DAC capability was found.",
         "The fungOS kernel logs show i2c support, but that is not a Soil capability or a tested sensor recipe."
       ],
       "caveat": "Hardware-specific and unimplemented as a portable recipe. Do not claim a supported sensor path.",
       "links": [
-        {"label": "Capability map", "url": "https://github.com/ajmwagar/soil/blob/38a7c3d1b90c0b7f5f0c5864312a57098caf00c7/docs/abi-map.md"}
+        {
+          "label": "Capability map",
+          "url": "https://github.com/ajmwagar/soil/blob/38a7c3d1b90c0b7f5f0c5864312a57098caf00c7/docs/abi-map.md"
+        }
       ],
       "command": ""
     },
@@ -131,7 +195,12 @@
       "title": "Portable VFS workspace",
       "maturity": "experimental",
       "summary": "mycelium vfs exposes fleet roots and peers over fungos-vfs; soil shell mounts a content-addressed workspace and runs a host shell inside it.",
-      "tags": ["VFS", "fungos-vfs", "soil shell", "workspace"],
+      "tags": [
+        "VFS",
+        "fungos-vfs",
+        "soil shell",
+        "workspace"
+      ],
       "evidence": [
         "mycelium vfs roots, peers, pull, and serve are documented as a thin front door over fungos-vfs.",
         "soil shell mounts via fungos-vfs-fuse and starts a shell with the workspace as its working directory.",
@@ -139,8 +208,14 @@
       ],
       "caveat": "Pull-based, not live sync. Divergence is settled by fungos-vfs sync resolve; no fleet-wide live receipt.",
       "links": [
-        {"label": "mycelium-vfs", "url": "https://github.com/mycelium-linux/mycelium/blob/07b89074e320e2f27cb7bcd828f58af7f69d4e80/docs/mycelium-vfs.md"},
-        {"label": "soil shell VFS workspace", "url": "https://github.com/ajmwagar/soil/blob/pi/soil-process/docs/soil-shell.md"}
+        {
+          "label": "mycelium-vfs",
+          "url": "https://github.com/mycelium-linux/mycelium/blob/07b89074e320e2f27cb7bcd828f58af7f69d4e80/docs/mycelium-vfs.md"
+        },
+        {
+          "label": "soil shell VFS workspace",
+          "url": "https://github.com/ajmwagar/soil/blob/pi/soil-process/docs/soil-shell.md"
+        }
       ],
       "command": ""
     },
@@ -149,17 +224,19 @@
       "title": "Disposable fungOS microVM workers",
       "maturity": "experimental",
       "summary": "Shroud prepares OCI images as Firecracker microVMs and supports ephemeral VMs with automatic cleanup. A smoke script exercises OCI conversion, boot, guest output, and clean exit.",
-      "tags": ["Firecracker", "Shroud", "microVM", "ephemeral"],
+      "tags": [
+        "Firecracker",
+        "Shroud",
+        "microVM",
+        "ephemeral"
+      ],
       "evidence": [
-        "Shroud documents ephemeral VMs and automatic cleanup.",
+        "Private Shroud repository receipt at 6b336b9 documents ephemeral VMs and automatic cleanup.",
         "scripts/firecracker-oci-smoke.sh converts a tiny Docker image, boots it in Firecracker, checks guest output, and checks clean exit.",
         "The Shroud README's broader fleet/orchestration claims are not repeated here because this audit did not verify them."
       ],
       "caveat": "MicroVM smoke path exists; fleet-level scheduling, multi-node placement, and Mycelium integration are not qualified. No benchmark numbers are claimed.",
-      "links": [
-        {"label": "Shroud README", "url": "https://github.com/ajmwagar/shroud/blob/6b336b9cd96bd9c229446f35e22ccb64736d2d46/README.md"},
-        {"label": "Firecracker OCI smoke", "url": "https://github.com/ajmwagar/shroud/blob/6b336b9cd96bd9c229446f35e22ccb64736d2d46/scripts/firecracker-oci-smoke.sh"}
-      ],
+      "links": [],
       "command": ""
     }
   ]

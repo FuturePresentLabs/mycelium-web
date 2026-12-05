@@ -63,7 +63,7 @@
           (el "p" (list (attr :class "eyebrow")) (list (txt "Recipes")))
           (el "h1" nil (list (txt "Recipes, not promises.")))
           (el "p" (list (attr :class "lede"))
-            (list (txt "Agent-deployable use cases for Mycelium, Soil, and the machines around them. Every card says what was run, what is still experimental, and what is only a concept.")))
+            (list (txt "Agent-deployable use cases for Mycelium, Soil, and the machines around them. Every card says what was run, what is still experimental, and what is only a concept. Verified is scoped to the narrow path named on the card, not the whole use case.")))
           (el "div" (list (attr :class "hero-note"))
             (list
               (el "span" nil (list (txt (str (recipe-field (recipe-maturity-counts) :verified) " verified"))))
@@ -77,7 +77,7 @@
         (list
           (el "div" (list (attr :class "maturity-key"))
             (list
-              (maturity-key-item "verified" "Verified" "We ran this path and linked a receipt or source that records the run.")
+              (maturity-key-item "verified" "Verified" "We ran the narrow path named on this card and linked a receipt or source that records the run. A complete use case can still have unverified steps.")
               (maturity-key-item "experimental" "Experimental" "Real code exists, but the full path is not qualified or has a stated gap.")
               (maturity-key-item "concept" "Concept" "No implementation or receipt was found in the audited repositories. It is a design direction, not a supported recipe."))))))))
 
@@ -100,7 +100,7 @@
               (el "h2" nil (list (txt "The gallery is data, not copied copy.")))
               (el "p" nil (list (txt "Recipe metadata lives in data/recipes.json and is generated into the Soil page at build time. The generator is deliberately dumb: it does not infer maturity, read private systems, or invent links.")))
               (el "p" nil (list
-                (el "a" (list (attr :class "text-link") (attr :href "https://github.com/FuturePresentLabs/mycelium-web/blob/main/data/recipes.json"))
+                (el "a" (list (attr :class "text-link") (attr :href "https://github.com/FuturePresentLabs/mycelium-web"))
                   (list (txt "View the canonical metadata →")))))))
           (el "article" (list (attr :class "panel dark"))
             (list
@@ -117,7 +117,7 @@
       (el "div" (list (attr :class "wrap"))
         (list
           (el "p" (list (attr :class "note"))
-            (list (txt "Maturity is a claim about this repository, not a promise about your hardware. A verified recipe can still fail on a different GPU, driver, kernel, or network. The linked runbook is the source of truth."))))))))
+            (list (txt "Maturity is a claim about this repository, not a promise about your hardware. A verified card proves only the path it names; for example, the cloud-streaming card verifies video/audio delivery, not controller input or sustained play. Some receipts are in private repositories; the card names the commit instead of linking a dead public URL. The linked runbook is the source of truth."))))))))
 
 (defun main ()
   (println

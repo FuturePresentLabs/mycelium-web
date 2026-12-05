@@ -480,3 +480,17 @@ html, body { max-width: 100%; overflow-x: clip; }
   .page-hero h1 { font-size: clamp(40px, 11vw, 56px); }
   .page-hero .lede { font-size: 16px; }
 }
+
+/* ---------- onboarding status ---------- */
+.state-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.state { display: inline-flex; align-items: center; gap: 7px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.state.shipped { color: #2d6a35; border-color: rgba(45,106,53,.25); background: rgba(201,243,107,.20); }
+.state.candidate { color: #7a4b00; border-color: rgba(122,75,0,.25); background: rgba(255,196,87,.20); }
+.state.design { color: var(--muted); background: var(--paper-2); }
+.code-block pre { margin: 0; white-space: pre-wrap; font: inherit; }
+.section-head + .page-grid { margin-top: 18px; }
+.panel.dark .note { color: var(--ink-2); background: var(--paper-2); }
+.panel.dark .note a { color: var(--violet-2); }
+.panel.dark .state.candidate { color: #ffd37a; border-color: rgba(255,196,87,.45); background: rgba(255,196,87,.14); }
+.panel.dark .state.design { color: rgba(255,255,255,.65); background: rgba(255,255,255,.08); }
