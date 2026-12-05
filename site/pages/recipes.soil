@@ -1,0 +1,133 @@
+; SPDX-License-Identifier: MIT OR Apache-2.0
+; Mycelium recipe gallery. Metadata is generated from data/recipes.json.
+
+(defun recipe-field (record key)
+  (if (nil? record)
+      nil
+      (if (= (first (first record)) key)
+          (nth 1 (first record))
+          (recipe-field (rest record) key))))
+
+(defun maturity-class (maturity)
+  (str "maturity " maturity))
+
+(defun maturity-label (maturity)
+  (cond
+    ((= maturity "verified") "Verified")
+    ((= maturity "experimental") "Experimental")
+    (else "Concept")))
+
+(defun recipe-link (link)
+  (el "a" (list (attr :href (recipe-field link :url)) (attr :class "text-link"))
+    (list (txt (recipe-field link :label)) (txt " →"))))
+
+(defun evidence-item (item)
+  (el "li" nil (list (txt item))))
+
+(defun recipe-card (recipe)
+  (el "article" (list (attr :class "recipe") (attr :id (recipe-field recipe :slug)))
+    (list
+      (el "div" (list (attr :class "recipe-top"))
+        (list
+          (el "span" (list (attr :class (maturity-class (recipe-field recipe :maturity))))
+            (list (txt (maturity-label (recipe-field recipe :maturity)))))
+          (el "span" (list (attr :class "recipe-slug"))
+            (list (txt (recipe-field recipe :slug))))))
+      (el "h2" nil (list (txt (recipe-field recipe :title))))
+      (el "p" (list (attr :class "recipe-summary"))
+        (list (txt (recipe-field recipe :summary))))
+      (el "div" (list (attr :class "recipe-tags"))
+        (map 'recipe-tag (recipe-field recipe :tags)))
+      (el "ul" (list (attr :class "recipe-evidence"))
+        (map 'evidence-item (recipe-field recipe :evidence)))
+      (el "p" (list (attr :class "recipe-caveat"))
+        (list (txt "Boundary: ") (txt (recipe-field recipe :caveat))))
+      (el "div" (list (attr :class "recipe-links"))
+        (map 'recipe-link (recipe-field recipe :links))))))
+
+(defun recipe-tag (tag)
+  (el "span" (list (attr :class "recipe-tag")) (list (txt tag))))
+
+(defun maturity-key-item (maturity title body)
+  (el "div" (list (attr :class "maturity-key-item"))
+    (list
+      (el "span" (list (attr :class (maturity-class maturity)))
+        (list (txt title)))
+      (el "p" nil (list (txt body))))))
+
+(defun recipe-hero ()
+  (el "section" (list (attr :class "page-hero"))
+    (list
+      (el "div" (list (attr :class "wrap"))
+        (list
+          (el "p" (list (attr :class "eyebrow")) (list (txt "Recipes")))
+          (el "h1" nil (list (txt "Recipes, not promises.")))
+          (el "p" (list (attr :class "lede"))
+            (list (txt "Agent-deployable use cases for Mycelium, Soil, and the machines around them. Every card says what was run, what is still experimental, and what is only a concept. Verified is scoped to the narrow path named on the card, not the whole use case.")))
+          (el "div" (list (attr :class "hero-note"))
+            (list
+              (el "span" nil (list (txt (str (recipe-field (recipe-maturity-counts) :verified) " verified"))))
+              (el "span" nil (list (txt (str (recipe-field (recipe-maturity-counts) :experimental) " experimental"))))
+              (el "span" nil (list (txt (str (recipe-field (recipe-maturity-counts) :concept) " concept")))))))))))
+
+(defun maturity-key-section ()
+  (el "section" (list (attr :class "section"))
+    (list
+      (el "div" (list (attr :class "wrap"))
+        (list
+          (el "div" (list (attr :class "maturity-key"))
+            (list
+              (maturity-key-item "verified" "Verified" "We ran the narrow path named on this card and linked a receipt or source that records the run. A complete use case can still have unverified steps.")
+              (maturity-key-item "experimental" "Experimental" "Real code exists, but the full path is not qualified or has a stated gap.")
+              (maturity-key-item "concept" "Concept" "No implementation or receipt was found in the audited repositories. It is a design direction, not a supported recipe."))))))))
+
+(defun recipe-catalog-section ()
+  (el "section" (list (attr :class "section") (attr :style "padding-top:0"))
+    (list
+      (el "div" (list (attr :class "wrap"))
+        (list
+          (el "div" (list (attr :class "recipe-grid"))
+            (map 'recipe-card (recipe-catalog))))))))
+
+(defun recipe-context-section ()
+  (el "section" (list (attr :class "section"))
+    (list
+      (el "div" (list (attr :class "wrap page-grid"))
+        (list
+          (el "article" (list (attr :class "panel"))
+            (list
+              (el "p" (list (attr :class "eyebrow")) (list (txt "One source")))
+              (el "h2" nil (list (txt "The gallery is data, not copied copy.")))
+              (el "p" nil (list (txt "Recipe metadata lives in data/recipes.json and is generated into the Soil page at build time. The generator is deliberately dumb: it does not infer maturity, read private systems, or invent links.")))
+              (el "p" nil (list
+                (el "a" (list (attr :class "text-link") (attr :href "https://github.com/FuturePresentLabs/mycelium-web"))
+                  (list (txt "View the canonical metadata →")))))))
+          (el "article" (list (attr :class "panel dark"))
+            (list
+              (el "p" (list (attr :class "eyebrow")) (list (txt "Under the hood")))
+              (el "h2" nil (list (txt "Soil is the language. Loam is the host.")))
+              (el "p" nil (list (txt "The boundary is a capability contract: a Spore asks for WIT imports, the host grants them, and the store distributes signed packages. The developer view lives on soil-lang.org.")))
+              (el "p" nil (list
+                (el "a" (list (attr :class "text-link") (attr :href "https://soil-lang.org/agents.html"))
+                  (list (txt "Read the Soil agent workflow →"))))))))))))
+
+(defun recipe-note-section ()
+  (el "section" (list (attr :class "section"))
+    (list
+      (el "div" (list (attr :class "wrap"))
+        (list
+          (el "p" (list (attr :class "note"))
+            (list (txt "Maturity is a claim about this repository, not a promise about your hardware. A verified card proves only the path it names; for example, the cloud-streaming card verifies video/audio delivery, not controller input or sustained play. Some receipts are in private repositories; the card names the commit instead of linking a dead public URL. The linked runbook is the source of truth."))))))))
+
+(defun main ()
+  (println
+    (page
+      "Recipes — Mycelium"
+      "Agent-deployable Mycelium recipes with verified, experimental, and concept maturity labels, source links, and honest boundaries."
+      "https://mycelium.fpl.dev/recipes"
+      (list
+        (recipe-hero)
+        (maturity-key-section)
+        (recipe-catalog-section)
+        (recipe-context-section)
+        (recipe-note-section)))))

@@ -48,6 +48,7 @@ Deployed pages:
 - `/pricing` — monthly/annual toggle, three hosted plans, comparison table, billing explainer, FAQ.
 - `/download` — one-command install, requirements, laptop/server/fungOS paths.
 - `/integrations` — representative catalog, MCP, Composio, request-an-integration.
+- `/recipes` — agent-deployable use cases with verified / experimental / concept labels; metadata in `data/recipes.json`.
 - `/security` — open source, data, access, hosting, honest claims, disclosure.
 - `/enterprise` — private deployment, SLA, migration, procurement.
 - `/login` — hosted access request / passkey-first placeholder.

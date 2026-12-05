@@ -21,6 +21,7 @@
   (el "nav" (list (attr :class "nav") (attr :aria-label "Main navigation"))
     (list
       (nav-link "/#product" "Product")
+      (nav-link "/recipes" "Recipes")
       (nav-link "/pricing" "Pricing")
       (nav-link "/integrations" "Integrations")
       (nav-link "/download" "Self-host")
@@ -62,6 +63,7 @@
                   (brand)
                   (el "p" nil (list (txt "The agent-native business operating system. Open source, self-hostable, and built for teams that would rather own their tools than rent their future.")))))
               (footer-col "Product" (list
+                (footer-link "/recipes" "Recipes")
                 (footer-link "/pricing" "Pricing")
                 (footer-link "/integrations" "Integrations")
                 (footer-link "/security" "Security")

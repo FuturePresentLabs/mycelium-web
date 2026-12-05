@@ -546,7 +546,7 @@
               ))
             ))
             (el "div" (list (attr :style "margin-top:12px;color:rgba(255,255,255,.45);font-family:var(--mono);font-size:10px")) (list
-              (txt "macOS or Linux · safe to re-run · no license key")
+              (txt "macOS release · Linux source build · safe to re-run")
             ))
           ))
         ))

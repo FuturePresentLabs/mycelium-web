@@ -42,7 +42,7 @@
               (txt "One command.")
             ))
             (el "p" nil (list
-              (txt "The installer builds the core binaries, enrolls the host, and prompts for the optional pieces. It is safe to re-run.")
+              (txt "This curl path downloads a signed release, installs the core binaries, then prompts for optional components and enrollment. It does not build the core from source. A checkout uses the source path; the current signed release is macOS Apple Silicon only.")
             ))
             (el "div" (list (attr :class "terminal") (attr :style "margin-top:18px")) (list
               (el "div" (list (attr :class "terminal-top")) (list
@@ -78,7 +78,7 @@
             ))
             (el "ul" (list (attr :class "checklist")) (list
               (el "li" nil (list
-                (txt "macOS or a systemd-based Linux distribution")
+                (txt "macOS Apple Silicon for the current signed release; Linux needs a source build until a signed Linux archive ships")
               ))
               (el "li" nil (list
                 (txt "4 vCPU, 8 GB RAM, 100 GB free disk for a comfortable server")
@@ -94,7 +94,7 @@
               ))
             ))
             (el "p" (list (attr :class "note") (attr :style "margin-top:18px")) (list
-              (txt "For production, use the server guide. It covers TLS, reverse proxy, backups, and upgrades.")
+              (txt "For production, use the server guide. It covers TLS, reverse proxy, backups, and upgrades, and it marks the current Linux release gap instead of hiding it.")
             ))
           ))
         ))
@@ -158,7 +158,7 @@
                 (txt "Want the whole operating environment? Start with the fungOS distribution and bring Mycelium up as the control plane.")
               ))
               (el "div" (list (attr :style "margin-top:14px")) (list
-                (el "a" (list (attr :class "btn small") (attr :href "https://fungos.dev/")) (list
+                (el "a" (list (attr :class "btn small") (attr :href "https://github.com/mycelium-linux/fungos")) (list
                   (txt "Explore fungOS")
                 ))
               ))
