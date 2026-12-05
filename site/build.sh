@@ -23,6 +23,7 @@ run_soil() {
     site/vendor/prelude.soil \
     site/vendor/ui.soil \
     site/site.soil \
+    site/recipes-data.soil \
     "$1" > "$output"
   python3 - "$output" <<'PY'
 import sys
@@ -33,6 +34,8 @@ sys.stdout.write(text.rstrip("\n") + "\n")
 PY
   rm -f "$output"
 }
+
+python3 site/gen-recipes.py
 
 find site/pages -name '*.soil' -type f | sort | while IFS= read -r page; do
   rel=${page#site/pages/}

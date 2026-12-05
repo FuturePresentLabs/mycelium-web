@@ -20,5 +20,7 @@ checkout. Update them deliberately when the compiler core changes.
 
 - `site/site.soil` — shared document shell, header, footer, and page helpers.
 - `site/pages/*.soil` — one entry point per page.
+- `data/recipes.json` — canonical recipe-gallery metadata (maturity, source links, boundaries).
+- `site/gen-recipes.py` — generates `site/recipes-data.soil` from that metadata.
 - `site/build.sh` — compiles each page into `public/`.
 - `public/assets/site.css` and `site.js` — the design and progressive enhancement.
