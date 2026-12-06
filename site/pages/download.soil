@@ -104,6 +104,24 @@
           (el "div" (list (attr :class "section-head reveal")) (list
             (el "div" nil (list
               (el "p" (list (attr :class "eyebrow")) (list
+                (txt "Verified platform artifacts")
+              ))
+              (el "h2" nil (list
+                (txt "Signed builds, or an honest no.")
+              ))
+            ))
+            (el "p" (list (attr :class "lede")) (list
+              (txt "A platform download is published only with a digest, a signature, platform requirements, and known limits. Until then, the source install is the supported path.")
+            ))
+          ))
+          (raw "<div ><table ><thead><tr><th>Platform</th><th>Channel</th><th>Artifact</th><th>Status</th></tr></thead><tbody><tr><td>macOS · Apple silicon</td><td>Alpha</td><td>—</td><td><span class='mono' style='color:#8a5060;font-size:10px;text-transform:uppercase'>Not published</span></td></tr><tr><td>Linux · x86_64</td><td>Alpha</td><td>—</td><td><span class='mono' style='color:#8a5060;font-size:10px;text-transform:uppercase'>Not published</span></td></tr><tr><td>fungOS image</td><td>Canary</td><td>—</td><td><span class='mono' style='color:#8a5060;font-size:10px;text-transform:uppercase'>Not published</span></td></tr><tr><td>Source install</td><td>Track repository</td><td>Git repository</td><td><span class='mono' style='color:var(--violet-3);font-size:10px;text-transform:uppercase'>Supported</span></td></tr></tbody></table></div><p class='note' style='margin-top:16px'><strong>Verification gate:</strong> no download button appears without an artifact, SHA-256, detached signature, build identity, supported platform tuple, and a revocation path. The absence of a button is intentional.</p>")
+        ))
+      ))
+      (el "section" (list (attr :class "section")) (list
+        (el "div" (list (attr :class "wrap")) (list
+          (el "div" (list (attr :class "section-head reveal")) (list
+            (el "div" nil (list
+              (el "p" (list (attr :class "eyebrow")) (list
                 (txt "Pick your shape")
               ))
               (el "h2" nil (list

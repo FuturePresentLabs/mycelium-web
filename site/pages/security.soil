@@ -74,6 +74,24 @@
           ))
         ))
       ))
+      (el "section" (list (attr :class "section") (attr :id "sharing")) (list
+        (el "div" (list (attr :class "wrap")) (list
+          (el "div" (list (attr :class "section-head reveal")) (list
+            (el "div" nil (list
+              (el "p" (list (attr :class "eyebrow")) (list
+                (txt "ACL & sharing")
+              ))
+              (el "h2" nil (list
+                (txt "Share the work, not the keys.")
+              ))
+            ))
+            (el "p" (list (attr :class "lede")) (list
+              (txt "Access is a capability with an owner, a scope, and a revocation path. A public link is not an access model.")
+            ))
+          ))
+          (raw "<div class='three reveal'><article class='feature'><span class='num'>01</span><h3>Identity first</h3><p>Personal access is passkey-first by design. FPL staff use the existing staff SSO boundary. Customer SSO/SCIM is a planned enterprise path, not a live claim.</p></article><article class='feature'><span class='num'>02</span><h3>Least privilege</h3><p>Agents receive narrow tool grants for a task. Reads, writes, sends, payments, and shares are separate capabilities. A write needs an approval gate and a receipt.</p></article><article class='feature'><span class='num'>03</span><h3>Share by grant</h3><p>Desks, apps, and documents are shared with a named recipient or group and a role. Sharing never silently copies private workspace data into a public surface.</p></article></div><div class='page-grid' style='margin-top:18px'><article class='panel'><h3>What exists now</h3><p>Open-source source, scoped capability direction, approval-gated actions, and explicit security claims. The public site does not expose customer data or enumerate tenants.</p></article><article class='panel'><h3>What is not claimed</h3><p>A public ACL management UI, customer SSO/SCIM, formal certifications, and a third-party trust center are not presented as live. They remain roadmap or pilot work until evidence is published.</p></article></div><p class='note' style='margin-top:18px'>See the <a href='/docs#sharing' style='color:var(--violet-2)'>sharing documentation</a> for the designed boundary and the <a href='/releases' style='color:var(--violet-2)'>release page</a> for artifact status.</p>")
+        ))
+      ))
       (el "section" (list (attr :class "section")) (list
         (el "div" (list (attr :class "wrap")) (list
           (el "div" (list (attr :class "section-head reveal")) (list

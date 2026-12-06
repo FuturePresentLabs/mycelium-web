@@ -21,6 +21,7 @@
   (el "nav" (list (attr :class "nav") (attr :aria-label "Main navigation"))
     (list
       (nav-link "/#product" "Product")
+      (nav-link "/docs" "Docs")
       (nav-link "/pricing" "Pricing")
       (nav-link "/integrations" "Integrations")
       (nav-link "/download" "Self-host")
@@ -62,11 +63,14 @@
                   (brand)
                   (el "p" nil (list (txt "The agent-native business operating system. Open source, self-hostable, and built for teams that would rather own their tools than rent their future.")))))
               (footer-col "Product" (list
+                (footer-link "/architecture" "Architecture")
                 (footer-link "/pricing" "Pricing")
                 (footer-link "/integrations" "Integrations")
                 (footer-link "/security" "Security")
-                (footer-link "/enterprise" "Enterprise")))
+                (footer-link "/enterprise" "Enterprise")
+                (footer-link "/releases" "Releases")))
               (footer-col "Developers" (list
+                (footer-link "/docs" "Docs")
                 (footer-link "/download" "Self-host")
                 (footer-link "/docs/self-hosting" "Install guide")
                 (footer-link "https://github.com/mycelium-linux/mycelium" "GitHub")
