@@ -155,7 +155,11 @@ Isolation: shared managed runtime for Starter, dedicated microVM for Business/Sc
 - Whether `myceliumos.dev`/`mycos.dev` redirect or become product aliases.
 - Public launch date and design-partner pricing.
 
-## 10. Sources
+## 10. Epic and decisions
+
+See [`WEB-EPIC.md`](WEB-EPIC.md) for the product-site epic, alternatives, decision log, ownership, and review/deploy workflow.
+
+## 11. Sources
 
 - Rakazo: https://rakazo.com/ and https://rakazo.com/pricing/
 - Agenta pricing: https://agenta.ai/pricing

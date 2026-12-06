@@ -378,6 +378,67 @@
           ))
         ))
       ))
+      (el "section" (list (attr :class "section")) (list
+        (el "div" (list (attr :class "wrap")) (list
+          (el "div" (list (attr :class "section-head reveal")) (list
+            (el "div" nil (list
+              (el "p" (list (attr :class "eyebrow")) (list
+                (txt "Start with the product")
+              ))
+              (el "h2" nil (list
+                (txt "The surface behind the promise.")
+              ))
+            ))
+            (el "p" (list (attr :class "lede")) (list
+              (txt "See what Mycelium is made of, how a team actually uses it, and what is live today versus still in rollout.")
+            ))
+          ))
+          (el "div" (list (attr :class "three reveal")) (list
+            (el "a" (list (attr :class "feature") (attr :href "/architecture")) (list
+              (el "span" (list (attr :class "num")) (list
+                (txt "01")
+              ))
+              (el "h3" nil (list
+                (txt "Architecture & daily loop")
+              ))
+              (el "p" nil (list
+                (txt "The workspace core, agent contract, MCP capability layer, identity, sharing, and a normal Tuesday.")
+              ))
+              (el "span" (list (attr :style "display:inline-block;margin-top:14px;color:var(--violet-2);font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase")) (list
+                (txt "Read the architecture →")
+              ))
+            ))
+            (el "a" (list (attr :class "feature") (attr :href "/docs")) (list
+              (el "span" (list (attr :class "num")) (list
+                (txt "02")
+              ))
+              (el "h3" nil (list
+                (txt "Docs & onboarding")
+              ))
+              (el "p" nil (list
+                (txt "Personal versus FPL workspaces, SSO and MCP boundaries, sharing, and reviewed prompt patterns.")
+              ))
+              (el "span" (list (attr :style "display:inline-block;margin-top:14px;color:var(--violet-2);font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase")) (list
+                (txt "Open the docs →")
+              ))
+            ))
+            (el "a" (list (attr :class "feature") (attr :href "/releases")) (list
+              (el "span" (list (attr :class "num")) (list
+                (txt "03")
+              ))
+              (el "h3" nil (list
+                (txt "Releases & verified downloads")
+              ))
+              (el "p" nil (list
+                (txt "Alpha and Canary semantics, the verification contract, and clear unavailable states instead of dead buttons.")
+              ))
+              (el "span" (list (attr :style "display:inline-block;margin-top:14px;color:var(--violet-2);font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase")) (list
+                (txt "Check release status →")
+              ))
+            ))
+          ))
+        ))
+      ))
       (el "section" (list (attr :class "section") (attr :id "product")) (list
         (el "div" (list (attr :class "wrap")) (list
           (el "div" (list (attr :class "section-head reveal")) (list
@@ -762,6 +823,24 @@
               ))
             ))
           ))
+        ))
+      ))
+      (el "section" (list (attr :class "section")) (list
+        (el "div" (list (attr :class "wrap")) (list
+          (el "div" (list (attr :class "section-head reveal")) (list
+            (el "div" nil (list
+              (el "p" (list (attr :class "eyebrow")) (list
+                (txt "What is actually built")
+              ))
+              (el "h2" nil (list
+                (txt "A platform with visible seams.")
+              ))
+            ))
+            (el "p" (list (attr :class "lede")) (list
+              (txt "The product is not a single model call. These are the working boundaries behind the desk, with the honest status of each.")
+            ))
+          ))
+          (raw "<div class='steps'><div class='step'><span class='step-num'>Live</span><div><h3>Shared peer sync</h3><p>Records and Geode share one authenticated <span class='mono'>unibus/peer/1</span> session over Iroh. Local writes commit first and enqueue a durable outbox; a failed push retries with backoff. A Mycelium-signed grant binds the peer, producers, message kinds, and payload bounds.</p></div></div><div class='step'><span class='step-num'>Design</span><div><h3>Desktop contexts</h3><p>A Desktop is a durable namespace for one body of work. Projects, threads, worktrees, and local checkouts are separate objects. Declared content travels; external mounts and checkouts stay on the machine.</p></div></div><div class='step'><span class='step-num'>Early</span><div><h3>Capability-scoped Spores</h3><p>A Spore is a signed manifest plus module bytes. It imports only its granted capabilities; transport, identity, and credentials stay in the host. The full runtime host and public Store are not shipped yet.</p></div></div><div class='step'><span class='step-num'>Wired</span><div><h3>MCP through the host</h3><p>Operator reaches MCP through a loopback gateway. The host selects the upstream endpoint and credential; it scrubs request JSON and only exposes an ephemeral session token. Tools appear as <span class='mono'>mcp__&lt;server&gt;__&lt;tool&gt;</span>.</p></div></div><div class='step'><span class='step-num'>Wired</span><div><h3>Fleet bus</h3><p>Unibus publish/poll is bounded and explicit. Clients can try ordered hubs, but they fail closed when none is healthy; the adapter does not invent a local queue or a silent reconnect.</p></div></div><div class='step'><span class='step-num'>Gated</span><div><h3>Signed platform downloads</h3><p>No signed macOS, Linux, or fungOS artifact is published yet. The source install remains available; a download button appears only with an artifact, digest, signature, and revocation path.</p></div></div></div><p class='note' style='margin-top:18px'>Need the practical path? Read <a href='/docs#sync' style='color:var(--violet-2)'>sync</a>, <a href='/docs#desktops' style='color:var(--violet-2)'>desktop contexts</a>, <a href='/docs#mcp' style='color:var(--violet-2)'>MCP</a>, and <a href='/docs#fleet' style='color:var(--violet-2)'>fleet</a>.</p>")
         ))
       ))
       (el "section" (list (attr :class "section")) (list
