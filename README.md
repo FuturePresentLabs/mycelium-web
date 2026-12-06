@@ -8,7 +8,7 @@ Repository: **https://github.com/FuturePresentLabs/mycelium-web**
 
 ## Status
 
-The first marketing site is live. Teammate onboarding, Desktop-sharing, and MCP client runbook: [`docs/teammate-onboarding.md`](docs/teammate-onboarding.md). The product, brand, pricing, auth, billing,
+The first marketing site is live. Teammate onboarding, Desktop-sharing, and MCP client runbook: [`docs/teammate-onboarding.md`](docs/teammate-onboarding.md). Personal-first demo: [`docs/personal-teammate-runbook.md`](docs/personal-teammate-runbook.md). The product, brand, pricing, auth, billing,
 provisioning, and launch plan are in [`docs/DESIGN.md`](docs/DESIGN.md).
 Hosted signup, passkey auth, Stripe checkout, and provisioning are the next
 implementation phase; the current `/login` and `/signup` pages request early
