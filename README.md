@@ -8,7 +8,7 @@ Repository: **https://github.com/FuturePresentLabs/mycelium-web**
 
 ## Status
 
-The first marketing site is live. The product, brand, pricing, auth, billing,
+The first marketing site is live. The product-site epic, alternatives, decision log, and review/deploy workflow are in [`docs/WEB-EPIC.md`](docs/WEB-EPIC.md). The product, brand, pricing, auth, billing,
 provisioning, and launch plan are in [`docs/DESIGN.md`](docs/DESIGN.md).
 Hosted signup, passkey auth, Stripe checkout, and provisioning are the next
 implementation phase; the current `/login` and `/signup` pages request early
